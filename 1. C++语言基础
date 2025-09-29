@@ -3,4 +3,66 @@ C++语言基础
 数据结构
 算法入门
 算法进阶
-1、C++是半高级语言
+一、C++是半高级语言
+计算投影角度
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main(){
+	double x;
+	cin >> x;
+	double a = atan(1.0 /x) * 180 / 3.1415926;
+	cout << a << endl;
+	return 0;
+} 
+
+二、整数
+short: 2字节
+int： 4字节
+long： 4字节
+sizeof():编译阶段探测整数大小
+int main(){
+	int a;
+	short b;
+	long c;
+	cout << sizeof(a) << endl;
+	cout << sizeof(b) << endl;
+	cout << sizeof(c) << endl;
+	return 0;
+} 
+
+三、基本运算
++-*/
+整数间的除法是整数，浮点数是正常除法
+取余%
+int main(){
+	int a = 5;
+	int b = (a + 30) % 7;
+	cout << b << endl;
+	return 0;
+} 
+
+四、字符类型
+本质是整数，ASCII码，特殊字符需要转义
+int main(){
+	char a = 'A';
+	char b = 65;
+	int c = a;
+	cout << a << endl;
+	cout << b << endl;
+	cout << (char)c << endl;
+	
+	a = '\t';
+	b = '\n';
+	cout << a << (int)a << endl;
+	cout << b << (int)b << endl;
+	cout << '\\' << endl;
+	return 0;
+} 
+
+五、signed和unsigned
+int 有符号 -2^31 ~ 2^31 - 1, 约20亿
+unsigned int: 0 ~ 2^32
+char: -2^7 ~ 2^7，即从-128~127
+unsigned char: 0 ~ 2^8，即从0~256
