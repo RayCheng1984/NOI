@@ -66,3 +66,68 @@ int 有符号 -2^31 ~ 2^31 - 1, 约20亿
 unsigned int: 0 ~ 2^32
 char: -2^7 ~ 2^7，即从-128~127
 unsigned char: 0 ~ 2^8，即从0~256
+
+六、类型转换
+浮点类型
+float（）：4字节，有效数字位6，从10^-38~10^38
+double（）：8字节，有效数字位15，从10^-308~10^308
+浮点数不精确
+
+自动转换：
+小类型转换为大类型
+char short int longlong float double
+反方向需要强制转换，可能丢失信息称为截断
+浮点数不能进行精确比较
+
+int main(){
+	double a = 1;
+	double b = 0.9 ;
+	cout << (a-b == 0.9) << endl;
+	cout << (fabs(a-b) - 0.9 < 1e-8) << endl;
+	return 0;
+}
+
+四舍五入
+ceil()
+floor()
+round()
+
+七、布尔
+0为false，1为true
+用一个字节表达bool值
+其他类型都转换为0或1
+判断闰年：
+int main(){
+	int year;
+	cin >> year;
+	bool x = false;
+	if (year % 4 ==0){
+		x = true;
+	}
+	if (year % 100 == 0){
+		x = false;
+	}
+	if (year % 400 ==0){
+		x = true;
+	}
+	cout << x << endl;
+	return 0;
+} 
+
+最小值
+int main(){
+	int a, b, c;
+	cin >> a >> b >> c;
+	int min = a;
+	if (b < min){
+		min = b;
+	}
+	if (c < min){
+		min = c;
+	}
+	cout << min << endl;
+	return 0;
+} 
+
+八、交换变量
+
