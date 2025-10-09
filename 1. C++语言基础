@@ -17,7 +17,8 @@ int main(){
 	return 0;
 } 
 
-二、整数
+一、整数与字符
+
 short: 2字节
 int： 4字节
 long： 4字节
@@ -32,7 +33,7 @@ int main(){
 	return 0;
 } 
 
-三、基本运算
+基本运算
 +-*/
 整数间的除法是整数，浮点数是正常除法
 取余%
@@ -43,7 +44,7 @@ int main(){
 	return 0;
 } 
 
-四、字符类型
+字符类型
 本质是整数，ASCII码，特殊字符需要转义
 int main(){
 	char a = 'A';
@@ -61,13 +62,13 @@ int main(){
 	return 0;
 } 
 
-五、signed和unsigned
+signed和unsigned
 int 有符号 -2^31 ~ 2^31 - 1, 约20亿
 unsigned int: 0 ~ 2^32
 char: -2^7 ~ 2^7，即从-128~127
 unsigned char: 0 ~ 2^8，即从0~256
 
-六、类型转换
+二、类型转换
 浮点类型
 float（）：4字节，有效数字位6，从10^-38~10^38
 double（）：8字节，有效数字位15，从10^-308~10^308
@@ -92,7 +93,8 @@ ceil()
 floor()
 round()
 
-七、布尔
+三、布尔逻辑
+
 0为false，1为true
 用一个字节表达bool值
 其他类型都转换为0或1
@@ -129,5 +131,29 @@ int main(){
 	return 0;
 } 
 
-八、交换变量
+四、交换变量
+临时变量
+int main(){
+	int a, b;
+	cin >> a >> b;
+	int t = a;
+	a = b;
+	b = t;
+	cout << a << "," << b << endl;
+	return 0;
+} 
 
+三数排序（从小到大输出所有数）
+思路：相邻两个比较，大的放后边
+# define SWAP(a, b){int t = a; a = b; b = t;}
+
+int main(){
+	int a, b, c;
+	cin >> a >> b >> c;
+	if (a > b) SWAP(a, b)
+	if (b > c) SWAP(b, c)
+	if (a > b) SWAP(a, b)
+	cout << a << ',' << b << ',' << c << endl;
+}
+
+五、指针
