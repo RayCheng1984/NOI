@@ -184,3 +184,18 @@ int main(){
 }
 
 交换指针，不交换数据本身
+#define SWAP(a, b) {double* t = a; a = b;b = t;}
+
+int main(){
+	double x, y, z;
+	cin >> x >> y >> z;
+	double* a = &x;
+	double* b = &y;
+	double* c = &z;
+	if(*a > *b) SWAP(a, b);
+	if(*b > *c) SWAP(b, c);
+	if(*a > *c) SWAP(a, b);
+	cout << * a << "," << *b << "," << *c << endl;
+	
+	return 0;	
+}
