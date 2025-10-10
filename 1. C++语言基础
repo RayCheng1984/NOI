@@ -157,3 +157,30 @@ int main(){
 }
 
 五、指针
+指针的目的是通过一个变量，间接访问另一个变量
+指针实质上是一个整数，是另一个数据的内存地址编号
+&a取地址的开始位置
+*p某个类型的指针
+int main(){
+	double a = 12.5;
+	double* p = &a;
+	cout << p << endl;
+	cout << sizeof(p) << endl;
+	return 0; 
+}
+
+指针的类型是它所指向数据的期望类型（有可能不是原来的实际类型）
+#include <cstdio>
+using namespace std;
+
+int main(){
+	float a = 12345;
+	unsigned char* p = (unsigned char*) &a;
+	printf("%02X ", *p);
+	p++; printf("%02X ", *p);
+	p++; printf("%02X ", *p);
+	p++; printf("%02X ", *p);
+	return 0; 
+}
+
+交换指针，不交换数据本身
